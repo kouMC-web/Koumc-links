@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KouMC | Links</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #0a0a0f;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #enter-screen {
+      position: fixed;
+      inset: 0;
+      background: rgb(5, 5, 10);
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #enter-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #enter-screen span {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: #e4e4e7;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    #bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      z-index: -2;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 390px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .username {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 12px rgba(255, 255, 255, 0.35);
+    }
+
+    .location {
+      font-size: 0.85rem;
+      color: #f4f4f5;
+      margin-top: -10px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Kotak Bening Origin-style (Zero Blur, Super Transparan) */
+    .clear-bubble {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -1px 4px rgba(255, 255, 255, 0.18);
+      animation: clearFloat 5s ease-in-out infinite;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .clear-bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: 36%;
+      border-radius: 0 0 24px 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    .clear-bubble:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.3),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9);
+    }
+
+    .clear-bubble:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes clearFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .card {
+      width: 100%;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      color: #fff;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .card-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 3px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .card-info p {
+      font-size: 0.78rem;
+      color: #e4e4e7;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .clock-box {
+      margin: 6px 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .clock-label {
+      font-size: 0.78rem;
+      color: #f4f4f5;
+      opacity: 0.95;
+    }
+
+    #clock {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    #date {
+      font-size: 0.75rem;
+      color: #e4e4e7;
+    }
+
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .link-btn {
+      width: 100%;
+      padding: 15px 20px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .links .link-btn:nth-child(1) {
+      animation-delay: 0.9s;
+    }
+    .links .link-btn:nth-child(2) {
+      animation-delay: 1.8s;
+    }
+
+    #mute-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 6px 14px rgba(0, 0, 0, 0.3);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div id="enter-screen">
+    <span>[ click to enter... ]</span>
+  </div>
+
+  <video id="bg-video" loop muted playsinline>
+    <source src="bg.mp4" type="video/mp4" />
+  </video>
+  <div class="overlay"></div>
+
+  <audio id="bgm" loop>
+    <source src="bgm.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="container">
+    <h1 class="username">KouMC</h1>
+    <p class="location"><i class="fa-solid fa-location-dot"></i> Indonesia</p>
+
+    <div class="card clear-bubble">
+      <img src="avatar.jpg" alt="Avatar" class="avatar" />
+      <div class="card-info">
+        <h3>KouMC</h3>
+        <p>TikTok Bio • Support & Updates</p>
+      </div>
+    </div>
+
+    <div class="clock-box">
+      <p class="clock-label">Western Indonesia Time</p>
+      <div id="clock">00:00:00</div>
+      <p id="date">Loading...</p>
+    </div>
+
+    <div class="links">
+      <a href="https://whatsapp.com/channel/0029Vb9k6J229752Z5RAT33q" target="_blank" rel="noopener noreferrer" class="link-btn clear-bubble">
+        <i class="fa-brands fa-whatsapp"></i>
+        Saluran WhatsApp
+      </a>
+      <a href="https://sociabuzz.com/koumc/tribe" target="_blank" rel="noopener noreferrer" class="link-btn clear-bubble">
+        <i class="fa-solid fa-mug-hot"></i>
+        SociaBuzz
+      </a>
+    </div>
+  </main>
+
+  <button id="mute-btn" title="Mute/Unmute"><i class="fa-solid fa-volume-high"></i></button>
+
+  <script>
+    const enterScreen = document.getElementById('enter-screen');
+    const bgm = document.getElementById('bgm');
+    const bgVideo = document.getElementById('bg-video');
+    const muteBtn = document.getElementById('mute-btn');
+
+    enterScreen.addEventListener('click', () => {
+      enterScreen.classList.add('hidden');
+      bgVideo.play().catch(() => {});
+      bgm.volume = 0.5;
+      bgm.play().catch(() => {});
+    });
+
+    muteBtn.addEventListener('click', () => {
+      bgm.muted = !bgm.muted;
+      muteBtn.innerHTML = bgm.muted
+        ? '<i class="fa-solid fa-volume-xmark"></i>'
+        : '<i class="fa-solid fa-volume-high"></i>';
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour12: true,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      const dateStr = now.toLocaleDateString('en-US', {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric'
+      });
+      document.getElementById('clock').textContent = timeStr;
+      document.getElementById('date').textContent = `${dateStr} · Asia/Jakarta`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
